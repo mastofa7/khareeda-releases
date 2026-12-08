@@ -1,0 +1,42 @@
+name: latest-json
+
+on:
+  release:
+    types: [published, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build latest.json from the newest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          API="https://api.github.com/repos/${GITHUB_REPOSITORY}"
+          REL=$(curl -sSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$API/releases/latest")
+          TAG=$(echo "$REL" | jq -r '.tag_name')
+          ASSET=$(echo "$REL" | jq -r '[.assets[] | select(.name | endswith(".exe"))][0]')
+          URL=$(echo "$ASSET" | jq -r '.browser_download_url')
+          SHA=$(echo "$ASSET" | jq -r '.digest // ""')
+          NOTES=$(echo "$REL" | jq -r '.body // ""')
+          if [ -z "$URL" ] || [ "$URL" = "null" ]; then echo "no exe asset on latest release"; exit 1; fi
+          if [ -z "$SHA" ] || [ "$SHA" = "null" ]; then
+            curl -sSL -o /tmp/setup.exe "$URL"
+            SHA=$(sha256sum /tmp/setup.exe | awk '{print $1}')
+          else
+            SHA=${SHA#sha256:}
+          fi
+          VERSION=${TAG#v}
+          jq -n --arg version "$VERSION" --arg url "$URL" --arg sha256 "$SHA" --arg notes "$NOTES" --arg published "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            '{version:$version,url:$url,sha256:$sha256,notes:$notes,published:$published}' > latest.json
+          cat latest.json
+          git config user.name "khareeda-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add latest.json
+          if git diff --cached --quiet; then echo "latest.json unchanged"; else git commit -m "latest.json: $VERSION" && git push; fi
