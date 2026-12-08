@@ -1,7 +1,7 @@
 {
-  "version": "0.9.4",
-  "url": "https://github.com/mastofa7/khareeda-releases/releases/download/v0.9.4/Khareeda-Setup-0.9.4.exe",
-  "sha256": "9cc9fa168847e11d021b97b1bc33717c4b064bfa46e6b3477dd916a038794187",
-  "notes": "Khareeda Windows installer 0.9.4 - installer only, no source code.",
-  "published": "2026-12-08T01:12:01Z"
+  "version": "0.9.5",
+  "url": "https://github.com/mastofa7/khareeda-releases/releases/download/v0.9.5/Khareeda-Setup-0.9.5.exe",
+  "sha256": "dbd0d10df80172ed4b295c565721a23347fc235f1f4b6def1f2eb1c742dcc744",
+  "notes": "- تحديث تلقائي: فحص أول بعد 10 ثواني من الفتح ثم كل 30 دقيقة، تنزيل وتشغيل بدون تدخل.\n- رابط التحديث الافتراضي: raw.githubusercontent.com/mastofa7/khareeda-releases/main/latest.json\n- التطبيق يفتح تلقائياً بعد التثبيت الصامت.",
+  "published": "2026-12-08T01:35:31Z"
 }
