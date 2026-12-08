@@ -1,7 +1,7 @@
 {
-  "version": "0.9.5",
-  "url": "https://github.com/mastofa7/khareeda-releases/releases/download/v0.9.5/Khareeda-Setup-0.9.5.exe",
-  "sha256": "dbd0d10df80172ed4b295c565721a23347fc235f1f4b6def1f2eb1c742dcc744",
-  "notes": "- تحديث تلقائي: فحص أول بعد 10 ثواني من الفتح ثم كل 30 دقيقة، تنزيل وتشغيل بدون تدخل.\n- رابط التحديث الافتراضي: raw.githubusercontent.com/mastofa7/khareeda-releases/main/latest.json\n- التطبيق يفتح تلقائياً بعد التثبيت الصامت.",
-  "published": "2026-12-08T01:35:31Z"
+  "version": "0.9.6",
+  "url": "https://github.com/mastofa7/khareeda-releases/releases/download/v0.9.6/Khareeda-Setup-0.9.6.exe",
+  "sha256": "a50f690fe7caafce67693c9cd1992f4112484c7e7c9512687e5c84a82fb487c4",
+  "notes": "- رقم الإصدار ظاهر تحت شاشة تسجيل الدخول.\n- تحديث تلقائي (فحص أول بعد 10 ثواني، ثم كل 30 دقيقة) بدون أي تدخل.",
+  "published": "2026-12-08T01:40:31Z"
 }
